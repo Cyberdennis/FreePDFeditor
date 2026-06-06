@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">FreePDFEditor</string>
+    <string name="title_activity_main">FreePDFEditor</string>
+    <string name="package_name">com.cyberdennis.freepdfeditor</string>
+    <string name="custom_url_scheme">com.cyberdennis.freepdfeditor</string>
+</resources>
