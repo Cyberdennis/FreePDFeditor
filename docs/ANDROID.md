@@ -1,62 +1,56 @@
-# Android App Setup
+# Native Android App Setup
 
-FreePDFEditor uses Capacitor for Android. The Android project lives in `android/` inside the same
-repository as the web app.
+FreePDFEditor now includes a native Android app in the `android/` folder.
 
-## Why Same Project?
+The native app currently supports:
 
-Keeping Android in this repository lets the website and Android app share one codebase. The Android
-folder is a native shell around the deployed FreePDFEditor web app.
+- Opening a PDF from Android storage.
+- Viewing PDF pages.
+- Moving between pages.
+- Adding simple text annotations.
+- Drawing on a page.
+- Clearing annotations on the current page.
+- Exporting a new PDF.
 
-## First-Time Setup
+The native app uses Android's built-in `PdfRenderer` for preview and `PdfDocument` for export.
 
-Install Android Studio, then install:
+## Open In Android Studio
 
-- Android SDK
-- Android SDK Platform Tools
-- Android Emulator, if you want to test locally
+1. Open Android Studio.
+2. Choose **File → Open**.
+3. Select:
 
-## Generate or Sync Android
-
-Use your deployed website URL:
-
-```bash
-CAPACITOR_SERVER_URL=https://your-live-site.com npm run android:sync
+```text
+/Users/macbookpro/Documents/FreePDFeditor/android
 ```
 
-If `android/` does not exist yet:
+4. Wait for Gradle sync to finish.
+5. Select your emulator, for example **Pixel 6a**.
+6. Click the green run button.
+
+## Build From Terminal
+
+Android Studio includes Java. On this Mac, the debug build command is:
 
 ```bash
-npm run android:add
-CAPACITOR_SERVER_URL=https://your-live-site.com npm run android:sync
+cd /Users/macbookpro/Documents/FreePDFeditor/android
+JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home" ./gradlew assembleDebug
 ```
 
-Open Android Studio:
+The APK is created at:
 
-```bash
-npm run android:open
+```text
+android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-## Local Development
+## Roadmap
 
-Run the web app:
+To reach the same feature level as the web app, the native app still needs:
 
-```bash
-npm run dev
-```
-
-Then sync Android to the local development URL:
-
-```bash
-CAPACITOR_SERVER_URL=http://10.0.2.2:3000 npm run android:sync
-```
-
-`10.0.2.2` points from the Android emulator to your Mac.
-
-## Production Notes
-
-- Use HTTPS for `CAPACITOR_SERVER_URL`.
-- Keep the deployed website fast and mobile responsive.
-- For Android ads, use AdMob rather than website ad scripts.
-- Office conversions require a backend with LibreOffice. Browser PDF editing and image/TXT
-  conversion work through the web app.
+- Text movement and resizing.
+- Signatures.
+- Highlights and shapes.
+- Page rotation, deletion, and reordering.
+- Merge and split.
+- Higher-quality vector-preserving PDF export.
+- AdMob integration.
