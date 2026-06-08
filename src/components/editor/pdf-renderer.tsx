@@ -5,6 +5,8 @@ import type { PDFDocumentProxy } from "pdfjs-dist";
 import type { PdfAnnotation, PdfPageMeta } from "@/lib/pdf/types";
 import { cn } from "@/lib/utils";
 
+const pdfWorkerSrc = new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url).toString();
+
 type PdfRendererProps = {
   buffer: ArrayBuffer;
   pages: PdfPageMeta[];
@@ -20,7 +22,7 @@ export function PdfRenderer({ buffer, pages, annotations, zoom, onCanvasClick }:
     let active = true;
     async function load() {
       const pdfjs = await import("pdfjs-dist");
-      pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+      pdfjs.GlobalWorkerOptions.workerSrc = pdfWorkerSrc;
       const loaded = await pdfjs.getDocument({ data: buffer.slice(0) }).promise;
       if (active) setPdf(loaded);
     }

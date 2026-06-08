@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
 import { useDropzone } from "react-dropzone";
 import type { Accept } from "react-dropzone";
 import { FileUp, ShieldCheck, Sparkles } from "lucide-react";
@@ -26,7 +25,6 @@ const anyAccept: Accept = {
 };
 
 export function UploadDropzone({ mode = "pdf", onFiles, className }: UploadDropzoneProps) {
-  const router = useRouter();
   const [activeFile, setActiveFile] = useState<File | null>(null);
 
   const accept = useMemo<Accept>(() => (mode === "pdf" ? pdfAccept : anyAccept), [mode]);
@@ -44,10 +42,10 @@ export function UploadDropzone({ mode = "pdf", onFiles, className }: UploadDropz
       if (!onFiles && mode === "pdf") {
         sessionStorage.setItem("freepdfeditor-autoload", "1");
         window.__FREE_PDF_EDITOR_FILE__ = files[0];
-        router.push("/editor");
+        window.location.assign("/editor");
       }
     },
-    [mode, onFiles, router]
+    [mode, onFiles]
   );
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({

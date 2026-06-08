@@ -1,0 +1,22 @@
+.freepdfeditor-wp-shell {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+  background: hsl(var(--background));
+}
+
+.freepdfeditor-wp-shell,
+.freepdfeditor-wp-shell * {
+  box-sizing: border-box;
+}
+
+.freepdfeditor-wp-shell button,
+.freepdfeditor-wp-shell input,
+.freepdfeditor-wp-shell textarea {
+  font: inherit;
+}
+
+.freepdfeditor-app {
+  isolation: isolate;
+}

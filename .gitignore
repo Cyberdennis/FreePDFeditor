@@ -13,3 +13,7 @@ tsconfig.tsbuildinfo
 tmp
 uploads
 dist
+chrome-extension/store-assets/video/frames/
+
+chrome-extension/store-assets/video/*.mp4
+freepdfeditor-wordpress-plugin/plugin/freepdfeditor/assets/

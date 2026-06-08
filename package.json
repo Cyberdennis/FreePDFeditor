@@ -14,6 +14,9 @@
     "e2e": "playwright test",
     "format": "prettier --write .",
     "check": "npm run typecheck && npm run test && npm run build",
+    "extension:icons": "node scripts/create-extension-icons.mjs",
+    "extension:build": "npm run extension:icons && vite build --config chrome-extension/vite.config.ts",
+    "extension:dev": "npm run extension:icons && vite --config chrome-extension/vite.config.ts",
     "android:build": "cd android && ./gradlew assembleDebug",
     "android:clean": "cd android && ./gradlew clean"
   },
